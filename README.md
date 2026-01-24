@@ -32,11 +32,8 @@ This ensures a smooth user experience whether you prefer auto‑detection or man
 - HTML5  
 - CSS3  
 - JavaScript (ES6)  
-- OpenWeatherMap API  
-
----
-
+- OpenWeatherMap API
 ## 📸 App Screenshot  
 
-![Weather App Screenshot](assets/Screenshot.png)
+![Weather App Screenshot](assets/screenshot.png)
 
