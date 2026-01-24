@@ -2,6 +2,7 @@
 
 A magical Weather App built with **HTML, CSS, and JavaScript**.  
 Features loader animation, spelling correction, error handling, and dynamic weather icons using the OpenWeatherMap API.  
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Click%20Here-brightgreen)](https://sunayanapamula-gif.github.io/weather-app/)
 
 ---
 
