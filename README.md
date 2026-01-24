@@ -44,3 +44,8 @@ When you open the Weather App, your browser may ask for **location permission**.
 - If you **deny**, you can still manually search for any city name.  
 
 This ensures a smooth user experience whether you prefer auto-detection or manual input.
+---
+
+## 📸 App Screenshot  
+
+![Weather App Screenshot](assets/screenshot.png)
