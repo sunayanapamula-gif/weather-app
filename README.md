@@ -1,31 +1,42 @@
 # 🌦️ Weather App  
 
 A magical Weather App built with **HTML, CSS, and JavaScript**.  
-Features loader animation, spelling correction, error handling, and dynamic weather icons using the OpenWeatherMap API.  
-
+Features loader animation, spelling correction, error handling, and dynamic weather icons using the OpenWeatherMap API. 
 [![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Click%20Here-brightgreen)](https://sunayanapamula-gif.github.io/weather-app/)
-
-![HTML5](https://img.shields.io/badge/HTML5-orange?logo=html5)
-![CSS3](https://img.shields.io/badge/CSS3-blue?logo=css3)
-![JavaScript](https://img.shields.io/badge/JavaScript-yellow?logo=javascript)
 
 ---
 
 ## 🚀 Live Demo  
-👉 [View Weather App](https://sunayanapamula-gif.github.io/weather-app/)
+👉 [View Weather App](https://sunayanapamula-gif.github.io/weather-app/)  
+
+---
+
+## 📍 Location Permission  
+When you open the Weather App, your browser may ask for **location permission**.  
+- If you **allow**, the app will automatically detect your current city and show the weather.  
+- If you **deny**, you can still manually search for any city name.  
+
+This ensures a smooth user experience whether you prefer auto‑detection or manual input.  
 
 ---
 
 ## ✨ Features  
-- 🌍 Location detection with permission prompt  
-- 🔎 Manual city search  
-- 📊 Real-time weather data  
-- 🎨 Magical UI with loader animation  
+- 🔍 Search weather by city name (with spelling correction)  
+- ⏳ Loader animation for smooth UX  
+- 🌡️ Real‑time weather data via API integration  
+- 🎨 Dynamic weather icons and styling  
+- ❌ Clear error messages for invalid inputs  
 
 ---
 
-## 📸 Screenshots  
+## 🧰 Tech Stack  
+- HTML5  
+- CSS3  
+- JavaScript (ES6)  
+- OpenWeatherMap API  
 
-| Search View | Results View |
-|-------------|--------------|
-| ![Search Screenshot](assets/search.png) | ![Results Screenshot](assets/screenshot.png) |
+---
+
+## 📸 App Screenshot  
+
+![Weather App Screenshot](assets/screenshot.png)
