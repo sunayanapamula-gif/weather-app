@@ -38,5 +38,5 @@ This ensures a smooth user experience whether you prefer auto‑detection or man
 
 ## 📸 App Screenshot  
 
-![Weather App Screenshot](assets/screenshot.png)
+![Weather App Screenshot](assets/Screenshot.png)
 
