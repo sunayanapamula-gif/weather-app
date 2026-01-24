@@ -31,3 +31,16 @@ Features loader animation, spelling correction, error handling, and dynamic weat
 1. Clone the repo:
    ```bash
    git clone https://github.com/sunayanapamula-gif/weather-app.git
+---
+
+## 🚀 Live Demo  
+👉 [View Weather App](https://sunayanapamula-gif.github.io/weather-app/)
+
+---
+
+## 📍 Location Permission  
+When you open the Weather App, your browser may ask for **location permission**.  
+- If you **allow**, the app will automatically detect your current city and show the weather.  
+- If you **deny**, you can still manually search for any city name.  
+
+This ensures a smooth user experience whether you prefer auto-detection or manual input.
