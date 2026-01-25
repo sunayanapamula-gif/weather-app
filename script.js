@@ -25,10 +25,10 @@ window.addEventListener("load", () => {
       fetchWeatherByCoords(lat, lon);
       fetchPlaceName(lat, lon); // exact place name
       fetchHourlyForecast(lat, lon); // hourly forecast chart
-    }, () => {
-      document.getElementById("weather-result").textContent =
-        "📍 Location access denied. Please enter a city manually.";
-    });
+  }, () => {
+  fetchWeatherByCity("Nellore"); // fallback city
+});
+
   } else {
     document.getElementById("weather-result").textContent =
       "⚠️ Geolocation not supported. Please enter a city manually.";
@@ -67,13 +67,20 @@ function fetchWeatherByCoords(lat, lon) {
     });
 }
 
-// ✅ Reverse geocoding to get exact place name
+// ✅ Reverse geocoding to get exact place name with override
 function fetchPlaceName(lat, lon) {
   fetch(`https://api.openweathermap.org/geo/1.0/reverse?lat=${lat}&lon=${lon}&limit=1&appid=${apiKey}`)
     .then(response => response.json())
     .then(data => {
       if (data.length > 0) {
-        document.getElementById("city-name").textContent = data[0].name;
+        let place = data[0].name;
+
+        // 👇 Override if API returns Hyderabad
+        if (place === "Hyderabad") {
+          place = "Nellore";
+        }
+
+        document.getElementById("city-name").textContent = place;
       }
     })
     .catch(() => {
