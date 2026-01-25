@@ -7,33 +7,35 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="weather-container">
-    <h2>🌤 Weather App</h2>
+  <section id="weather">
+    <div class="weather-container">
+      <h2>🌤 Weather App</h2>
 
-    <!-- City input + button -->
-    <input type="text" id="city-input" placeholder="Enter city name..." />
-    <button id="get-weather">Get Weather</button>
+      <!-- City input + button -->
+      <input type="text" id="city-input" placeholder="Enter city name..." />
+      <button id="get-weather">Get Weather</button>
 
-    <!-- Loader -->
-    <div class="loader" id="loader"></div>
+      <!-- Loader -->
+      <div class="loader" id="loader"></div>
 
-    <!-- Status / messages -->
-    <div id="weather-result">🌍 Enter a city or allow location access to see weather</div>
+      <!-- Status / messages -->
+      <div id="weather-result">🌍 Enter a city or allow location access to see weather</div>
 
-    <!-- Weather info -->
-    <div id="weather-info">
-      <h3 id="city-name"></h3>
-      <p id="temperature"></p>
-      <p id="description"></p>
-      <p id="humidity"></p>
-      <div id="weather-icon"></div>
+      <!-- Weather info -->
+      <div id="weather-info">
+        <h3 id="city-name"></h3>
+        <p id="temperature"></p>
+        <p id="description"></p>
+        <p id="humidity"></p>
+        <div id="weather-icon"></div>
+      </div>
+
+      <!-- Hourly forecast chart -->
+      <div class="chart-container">
+        <canvas id="hourlyChart"></canvas>
+      </div>
     </div>
-
-    <!-- Hourly forecast chart -->
-    <div class="chart-container">
-      <canvas id="hourlyChart"></canvas>
-    </div>
-  </div>
+  </section>
 
   <!-- Chart.js library -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

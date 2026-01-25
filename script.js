@@ -1,3 +1,16 @@
+// ✅ Dictionary of common misspellings → correct names
+const cityCorrections = {
+  "banglore": "Bengaluru",
+  "bangalore": "Bengaluru",
+  "bombay": "Mumbai",
+  "madras": "Chennai",
+  "calcutta": "Kolkata",
+  "pondicherry": "Puducherry",
+  "delhi": "New Delhi",
+  "nello": "Nellore",
+  "nellor": "Nellore"
+};
+
 const apiKey = "bc39f0ea1c78f629615c2c4820d77ffc"; // Your OpenWeatherMap key
 
 // Loader helpers
@@ -19,16 +32,18 @@ document.getElementById("get-weather").addEventListener("click", () => {
 // ✅ Spot location detection with reverse geocoding + hourly forecast
 window.addEventListener("load", () => {
   if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(position => {
-      const lat = position.coords.latitude;
-      const lon = position.coords.longitude;
-      fetchWeatherByCoords(lat, lon);
-      fetchPlaceName(lat, lon); // exact place name
-      fetchHourlyForecast(lat, lon); // hourly forecast chart
-  }, () => {
-  fetchWeatherByCity("Nellore"); // fallback city
-});
-
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        fetchWeatherByCoords(lat, lon);
+        fetchPlaceName(lat, lon); // exact place name
+        fetchHourlyForecast(lat, lon); // hourly forecast chart
+      },
+      () => {
+        fetchWeatherByCity("Nellore"); // fallback city
+      }
+    );
   } else {
     document.getElementById("weather-result").textContent =
       "⚠️ Geolocation not supported. Please enter a city manually.";
@@ -37,17 +52,30 @@ window.addEventListener("load", () => {
 
 // Fetch by city name
 function fetchWeatherByCity(city) {
+  document.getElementById("weather-result").textContent = ""; // clear old error
+  let correctedCity = cityCorrections[city.toLowerCase()] || city;
+  const query = encodeURIComponent(correctedCity);
+
   showLoader();
-  fetch(`https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`)
+  fetch(`https://api.openweathermap.org/data/2.5/weather?q=${query}&appid=${apiKey}&units=metric`)
     .then(response => response.json())
     .then(data => {
       hideLoader();
-      displayWeather(data);
+      if (data.cod !== 200) {
+        document.getElementById("weather-result").textContent =
+          `⚠️ Sorry, we couldn’t find weather for "${correctedCity}". Try another spelling or city.`;
+        document.getElementById("city-name").textContent = "";
+        document.getElementById("temperature").textContent = "";
+        document.getElementById("description").textContent = "";
+        document.getElementById("humidity").textContent = "";
+      } else {
+        displayWeather(data);
+      }
     })
     .catch(() => {
       hideLoader();
       document.getElementById("weather-result").textContent =
-        "⚠️ Oops! Something went wrong.";
+        "⚠️ Oops! Something went wrong. Please check your internet or API key.";
     });
 }
 
@@ -74,12 +102,9 @@ function fetchPlaceName(lat, lon) {
     .then(data => {
       if (data.length > 0) {
         let place = data[0].name;
-
-        // 👇 Override if API returns Hyderabad
         if (place === "Hyderabad") {
-          place = "Nellore";
+          place = "Nellore"; // override
         }
-
         document.getElementById("city-name").textContent = place;
       }
     })
@@ -99,7 +124,6 @@ function fetchHourlyForecast(lat, lon) {
         return date.getHours() + ":00";
       });
       const temps = hours.map(h => h.temp);
-
       renderHourlyChart(labels, temps);
     })
     .catch(() => {
@@ -126,14 +150,8 @@ function renderHourlyChart(labels, temps) {
     },
     options: {
       responsive: true,
-      plugins: {
-        legend: { display: true }
-      },
-      scales: {
-        y: {
-          beginAtZero: false
-        }
-      }
+      plugins: { legend: { display: true } },
+      scales: { y: { beginAtZero: false } }
     }
   });
 }
