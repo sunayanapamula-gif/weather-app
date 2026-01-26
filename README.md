@@ -36,7 +36,11 @@ This ensures a smooth user experience whether you prefer auto‑detection or man
 - OpenWeatherMap API  
 
 ---
+## 📜 Certificates
+Here are some of my achievements that strengthen my profile:
+- [![Android Development](https://img.shields.io/badge/Certificate-Android%20Development-red)](certificates/android-certificate.pdf)  
+- [![Digital Productivity with AI](https://img.shields.io/badge/Certificate-Digital%20Productivity%20with%20AI-purple)](certificates/Certificate_2219651_37_dq1iv.pdf)  
+- [![Data Analysis & Decision Making](https://img.shields.io/badge/Certificate-Data%20Analysis%20%26%20Decision%20Making-orange)](certificates/Data%20Analysis%20%26%20Decision%20Making%20-%20III.pdf)
 
-## 📸 App Screenshot  
-
-![Weather App Screenshot](assets/screenshot.png)
+## 📸 App Screenshot
+[![Weather App Screenshot](assets/screenshot.png)](https://sunayanapamula-gif.github.io/weather-app/)
